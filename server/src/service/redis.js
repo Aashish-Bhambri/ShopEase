@@ -55,7 +55,7 @@ export async function setCache(key, value, ttlSeconds = 300) {
     await redis.set(key, JSON.stringify(value), { EX: ttlSeconds });
 
   } catch (error) {
-    console.warn(`Redis set error for ${key}:`, err.message);
+    console.warn(`Redis set error for ${key}:`, error.message);
   }
 }
 
@@ -72,14 +72,15 @@ export async function deleteCache(keys) {
 export async function deleteCacheByPattern(pattern) {
   try {
     if (!redis.isOpen) return;
-    let cursor = 0;
+    // node-redis v5+ takes and returns SCAN cursors as strings
+    let cursor = "0";
     do {
       const reply = await redis.scan(cursor, { MATCH: pattern, COUNT: 50 });
-      cursor = reply.cursor;
+      cursor = String(reply.cursor);
       if (reply.keys.length > 0) {
         await redis.del(reply.keys);
       }
-    } while (cursor !== 0);
+    } while (cursor !== "0");
   } catch (err) {
     console.warn("Redis scan/delete error:", err.message);
   }

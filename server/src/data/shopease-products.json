@@ -3,7 +3,7 @@
     "name": "ShopEase",
     "description": "A modern multi-category online storefront starter catalog.",
     "currency": "USD",
-    "imageSource": "Unsplash image URLs; verify image suitability and licensing before production."
+    "imageSource": "Product photos from Unsplash (free license), stored locally in client/public/assets/products."
   },
   "categories": [
     "Men's Fashion",
@@ -29,9 +29,9 @@
       "currency": "USD",
       "rating": 4.8,
       "reviewCount": 1200,
-      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/nike-air-force-1.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/nike-air-force-1.jpg"
       ],
       "description": "Classic everyday sneakers with a clean silhouette and cushioned comfort.",
       "colors": [
@@ -65,9 +65,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 864,
-      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/ultraboost-running-shoes.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/ultraboost-running-shoes.jpg"
       ],
       "description": "Responsive running shoes designed for everyday training and long walks.",
       "colors": [
@@ -101,9 +101,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 432,
-      "image": "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/classic-canvas-sneakers.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/classic-canvas-sneakers.jpg"
       ],
       "description": "Versatile canvas sneakers that pair effortlessly with everyday outfits.",
       "colors": [
@@ -137,9 +137,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 318,
-      "image": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/leather-chelsea-boots.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/leather-chelsea-boots.jpg"
       ],
       "description": "Smart leather boots with a streamlined profile and durable sole.",
       "colors": [
@@ -171,9 +171,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 276,
-      "image": "https://images.unsplash.com/photo-1460353581641-37bAddab0fa2?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/everyday-running-trainers.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1460353581641-37bAddab0fa2?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/everyday-running-trainers.jpg"
       ],
       "description": "Lightweight trainers built for daily movement and comfortable support.",
       "colors": [
@@ -206,9 +206,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 540,
-      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/oversized-cotton-t-shirt.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/oversized-cotton-t-shirt.jpg"
       ],
       "description": "Soft cotton tee with a relaxed fit for easy everyday layering.",
       "colors": [
@@ -241,9 +241,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 296,
-      "image": "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/classic-denim-jacket.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/classic-denim-jacket.jpg"
       ],
       "description": "A timeless denim layer with a comfortable fit and versatile wash.",
       "colors": [
@@ -275,9 +275,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 411,
-      "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/womens-knit-sweater.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/womens-knit-sweater.jpg"
       ],
       "description": "A soft knit sweater made for cool mornings and relaxed weekends.",
       "colors": [
@@ -310,9 +310,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 357,
-      "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/relaxed-fit-jeans.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/relaxed-fit-jeans.jpg"
       ],
       "description": "Easy-to-style denim with a relaxed fit and all-day comfort.",
       "colors": [
@@ -345,9 +345,9 @@
       "currency": "USD",
       "rating": 4.8,
       "reviewCount": 932,
-      "image": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/minimalist-wristwatch.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/minimalist-wristwatch.jpg"
       ],
       "description": "A minimalist watch with a clean dial and a versatile everyday strap.",
       "colors": [
@@ -377,9 +377,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 856,
-      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/wireless-over-ear-headphones.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/wireless-over-ear-headphones.jpg"
       ],
       "description": "Immersive wireless audio with plush ear cushions and a foldable design.",
       "colors": [
@@ -409,9 +409,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 682,
-      "image": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/bluetooth-earbuds.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/bluetooth-earbuds.jpg"
       ],
       "description": "Compact earbuds with a pocket-sized charging case for daily listening.",
       "colors": [
@@ -440,9 +440,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 492,
-      "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/portable-bluetooth-speaker.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/portable-bluetooth-speaker.jpg"
       ],
       "description": "Portable speaker with rich sound for desk setups and weekend trips.",
       "colors": [
@@ -472,9 +472,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 742,
-      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/smartwatch-series-9.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/smartwatch-series-9.jpg"
       ],
       "description": "A versatile smartwatch for activity tracking, notifications, and daily routines.",
       "colors": [
@@ -504,9 +504,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 613,
-      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/mechanical-gaming-keyboard.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/mechanical-gaming-keyboard.jpg"
       ],
       "description": "Responsive mechanical keys and a compact layout for work or gaming.",
       "colors": [
@@ -535,9 +535,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 388,
-      "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/wireless-gaming-mouse.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/wireless-gaming-mouse.jpg"
       ],
       "description": "A lightweight wireless mouse with precise tracking and customizable controls.",
       "colors": [
@@ -566,9 +566,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 529,
-      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/ultralight-laptop-backpack.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/ultralight-laptop-backpack.jpg"
       ],
       "description": "A practical backpack with organized storage for commuting and travel.",
       "colors": [
@@ -598,9 +598,9 @@
       "currency": "USD",
       "rating": 4.3,
       "reviewCount": 247,
-      "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/everyday-crossbody-bag.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/everyday-crossbody-bag.jpg"
       ],
       "description": "A compact crossbody bag that keeps daily essentials close at hand.",
       "colors": [
@@ -630,9 +630,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 390,
-      "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/classic-leather-wallet.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/classic-leather-wallet.jpg"
       ],
       "description": "Slim wallet with practical card slots and a refined leather finish.",
       "colors": [
@@ -661,9 +661,9 @@
       "currency": "USD",
       "rating": 4.2,
       "reviewCount": 368,
-      "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/everyday-baseball-cap.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/everyday-baseball-cap.jpg"
       ],
       "description": "An adjustable cap with a curved brim and understated styling.",
       "colors": [
@@ -693,9 +693,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 604,
-      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/polarized-sunglasses.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/polarized-sunglasses.jpg"
       ],
       "description": "Lightweight sunglasses with polarized lenses for sunny days.",
       "colors": [
@@ -724,9 +724,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 714,
-      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/everyday-ceramic-mug.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/everyday-ceramic-mug.jpg"
       ],
       "description": "A sturdy ceramic mug with a comfortable handle for your daily coffee.",
       "colors": [
@@ -756,9 +756,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 286,
-      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/minimal-desk-lamp.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/minimal-desk-lamp.jpg"
       ],
       "description": "A clean-lined desk lamp that adds focused light to a reading nook or workspace.",
       "colors": [
@@ -788,9 +788,9 @@
       "currency": "USD",
       "rating": 4.8,
       "reviewCount": 163,
-      "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/accent-lounge-chair.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/accent-lounge-chair.jpg"
       ],
       "description": "A contemporary accent chair with a supportive seat and soft upholstery.",
       "colors": [
@@ -820,9 +820,9 @@
       "currency": "USD",
       "rating": 4.3,
       "reviewCount": 218,
-      "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/textured-cushion-cover.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/textured-cushion-cover.jpg"
       ],
       "description": "A textured cushion cover that adds a soft, layered finish to a sofa.",
       "colors": [
@@ -852,9 +852,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 342,
-      "image": "https://images.unsplash.com/photo-1600369671236-e74521d4b6ad?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/soft-knit-throw-blanket.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1600369671236-e74521d4b6ad?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/soft-knit-throw-blanket.jpg"
       ],
       "description": "A cozy throw blanket for sofas, beds, and cool evenings.",
       "colors": [
@@ -884,9 +884,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 503,
-      "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/stainless-steel-water-bottle.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/stainless-steel-water-bottle.jpg"
       ],
       "description": "A reusable insulated bottle for commutes, workouts, and travel.",
       "colors": [
@@ -917,9 +917,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 458,
-      "image": "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/yoga-mat.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/yoga-mat.jpg"
       ],
       "description": "A grippy exercise mat for stretching, yoga, and home workouts.",
       "colors": [
@@ -949,9 +949,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 192,
-      "image": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/adjustable-dumbbell.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/adjustable-dumbbell.jpg"
       ],
       "description": "Space-saving strength equipment for a versatile home workout setup.",
       "colors": [
@@ -979,9 +979,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 307,
-      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/travel-duffel-bag.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/travel-duffel-bag.jpg"
       ],
       "description": "A roomy duffel with grab handles and a shoulder strap for short trips.",
       "colors": [
@@ -1011,9 +1011,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 572,
-      "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/hydrating-face-serum.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/hydrating-face-serum.jpg"
       ],
       "description": "A lightweight hydrating serum designed to layer easily into a daily skincare routine.",
       "colors": [
@@ -1041,9 +1041,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 491,
-      "image": "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/daily-moisturizer.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/daily-moisturizer.jpg"
       ],
       "description": "A daily moisturizer with a smooth texture for a comfortable skin feel.",
       "colors": [
@@ -1071,9 +1071,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 418,
-      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/gentle-facial-cleanser.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/gentle-facial-cleanser.jpg"
       ],
       "description": "A gentle cleanser for a simple, refreshing daily skincare routine.",
       "colors": [
@@ -1101,9 +1101,9 @@
       "currency": "USD",
       "rating": 4.3,
       "reviewCount": 239,
-      "image": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/botanical-hand-wash.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/botanical-hand-wash.jpg"
       ],
       "description": "A botanical-inspired hand wash for a fresh sink-side essential.",
       "colors": [
@@ -1132,9 +1132,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 365,
-      "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/signature-eau-de-parfum.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/signature-eau-de-parfum.jpg"
       ],
       "description": "A sophisticated fragrance with a balanced profile for day-to-evening wear.",
       "colors": [
@@ -1163,9 +1163,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 282,
-      "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/classic-ceramic-planter.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/classic-ceramic-planter.jpg"
       ],
       "description": "A simple ceramic planter for bringing greenery to desks and shelves.",
       "colors": [
@@ -1196,9 +1196,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 174,
-      "image": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/modern-table-vase.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/modern-table-vase.jpg"
       ],
       "description": "A sculptural vase that works as a standalone accent or with fresh stems.",
       "colors": [
@@ -1227,9 +1227,9 @@
       "currency": "USD",
       "rating": 4.8,
       "reviewCount": 326,
-      "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/compact-mirrorless-camera.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/compact-mirrorless-camera.jpg"
       ],
       "description": "A compact camera concept for creators who want portable everyday photography.",
       "colors": [
@@ -1257,9 +1257,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 417,
-      "image": "https://images.unsplash.com/photo-1510127034890-1e589a88b22f?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/instant-photo-camera.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1510127034890-1e589a88b22f?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/instant-photo-camera.jpg"
       ],
       "description": "Capture moments and create tangible keepsakes with an easy-to-use instant camera.",
       "colors": [
@@ -1289,9 +1289,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 284,
-      "image": "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/portable-ssd-1tb.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/portable-ssd-1tb.jpg"
       ],
       "description": "Fast portable storage for creative projects, backups, and everyday files.",
       "colors": [
@@ -1320,9 +1320,9 @@
       "currency": "USD",
       "rating": 4.3,
       "reviewCount": 351,
-      "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/wireless-charging-stand.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/wireless-charging-stand.jpg"
       ],
       "description": "A tidy charging stand that keeps compatible devices visible on your desk.",
       "colors": [
@@ -1351,9 +1351,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 408,
-      "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/laptop-sleeve-14-inch.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/laptop-sleeve-14-inch.jpg"
       ],
       "description": "A padded sleeve designed to protect a laptop during daily commutes.",
       "colors": [
@@ -1385,9 +1385,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 263,
-      "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/premium-notebook-set.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/premium-notebook-set.jpg"
       ],
       "description": "A coordinated notebook set for journaling, planning, and everyday notes.",
       "colors": [
@@ -1416,9 +1416,9 @@
       "currency": "USD",
       "rating": 4.2,
       "reviewCount": 187,
-      "image": "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/desk-organizer-tray.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/desk-organizer-tray.jpg"
       ],
       "description": "A minimal tray to keep keys, stationery, and small desk essentials organized.",
       "colors": [
@@ -1447,9 +1447,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 221,
-      "image": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/kids-color-block-hoodie.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/kids-color-block-hoodie.jpg"
       ],
       "description": "A cozy color-block hoodie made for everyday play and layering.",
       "colors": [
@@ -1482,9 +1482,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 153,
-      "image": "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/everyday-baby-backpack.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/everyday-baby-backpack.jpg"
       ],
       "description": "A lightweight little backpack for outings, daycare, and small essentials.",
       "colors": [
@@ -1514,9 +1514,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 386,
-      "image": "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/pet-comfort-bed.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/pet-comfort-bed.jpg"
       ],
       "description": "A plush pet bed designed to create a comfortable resting spot at home.",
       "colors": [
@@ -1547,9 +1547,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 208,
-      "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/rope-dog-leash.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/rope-dog-leash.jpg"
       ],
       "description": "A sturdy everyday leash with a comfortable grip for regular walks.",
       "colors": [
@@ -1581,9 +1581,9 @@
       "currency": "USD",
       "rating": 4.3,
       "reviewCount": 194,
-      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/insulated-lunch-tote.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/insulated-lunch-tote.jpg"
       ],
       "description": "A compact insulated tote for carrying lunch and snacks on the go.",
       "colors": [
@@ -1613,9 +1613,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 322,
-      "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/classic-oxford-shirt.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/classic-oxford-shirt.jpg"
       ],
       "description": "A versatile button-down shirt for smart-casual outfits and office days.",
       "colors": [
@@ -1648,9 +1648,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 441,
-      "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/womens-everyday-tote.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/womens-everyday-tote.jpg"
       ],
       "description": "A roomy everyday tote with space for your daily essentials.",
       "colors": [
@@ -1680,9 +1680,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 267,
-      "image": "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/lightweight-rain-jacket.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/lightweight-rain-jacket.jpg"
       ],
       "description": "A lightweight outer layer for changeable weather and outdoor errands.",
       "colors": [
@@ -1715,9 +1715,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 301,
-      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/polar-fleece-zip-jacket.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/polar-fleece-zip-jacket.jpg"
       ],
       "description": "A soft zip-up fleece for cool weather and comfortable layering.",
       "colors": [
@@ -1750,9 +1750,9 @@
       "currency": "USD",
       "rating": 4.3,
       "reviewCount": 188,
-      "image": "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/everyday-slip-on-loafers.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/everyday-slip-on-loafers.jpg"
       ],
       "description": "Easy slip-on loafers with a clean profile for casual smart dressing.",
       "colors": [
@@ -1784,9 +1784,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 507,
-      "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/minimal-gold-hoop-earrings.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/minimal-gold-hoop-earrings.jpg"
       ],
       "description": "Lightweight hoops with a minimal finish for everyday styling.",
       "colors": [
@@ -1816,9 +1816,9 @@
       "currency": "USD",
       "rating": 4.2,
       "reviewCount": 119,
-      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/everyday-sunglasses-case.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/everyday-sunglasses-case.jpg"
       ],
       "description": "A compact protective case for keeping sunglasses safe in a bag.",
       "colors": [
@@ -1847,9 +1847,9 @@
       "currency": "USD",
       "rating": 4.5,
       "reviewCount": 628,
-      "image": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/compact-air-fryer.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/compact-air-fryer.jpg"
       ],
       "description": "A compact countertop appliance for quick, convenient everyday cooking.",
       "colors": [
@@ -1878,9 +1878,9 @@
       "currency": "USD",
       "rating": 4.7,
       "reviewCount": 337,
-      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/pour-over-coffee-kit.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/pour-over-coffee-kit.jpg"
       ],
       "description": "A simple pour-over coffee kit for a calm and consistent morning brew.",
       "colors": [
@@ -1909,9 +1909,9 @@
       "currency": "USD",
       "rating": 4.4,
       "reviewCount": 296,
-      "image": "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/soft-bath-towel-set.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/soft-bath-towel-set.jpg"
       ],
       "description": "A coordinated towel set with a soft feel for everyday bathroom use.",
       "colors": [
@@ -1941,9 +1941,9 @@
       "currency": "USD",
       "rating": 4.6,
       "reviewCount": 362,
-      "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+      "image": "/assets/products/travel-packing-cubes.jpg",
       "images": [
-        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+        "/assets/products/travel-packing-cubes.jpg"
       ],
       "description": "A set of packing cubes to keep clothing and travel essentials organized.",
       "colors": [
