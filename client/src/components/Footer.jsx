@@ -10,17 +10,28 @@ import {
   CreditCard,
   Lock,
 } from 'lucide-react';
+import api from '../services/api';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState('');
+  const [isSubscribing, setIsSubscribing] = useState(false);
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (email.trim() && email.includes('@')) {
+    if (!email.trim()) return;
+    setIsSubscribing(true);
+    setSubscribeError('');
+    try {
+      await api.post('subscribe', { email: email.trim(), source: 'footer' });
       setSubscribed(true);
       setEmail('');
       setTimeout(() => setSubscribed(false), 5000);
+    } catch (error) {
+      setSubscribeError(error?.response?.data?.message || 'Could not subscribe right now. Please try again.');
+    } finally {
+      setIsSubscribing(false);
     }
   };
 
@@ -198,11 +209,13 @@ const Footer = () => {
                   <button
                     type="submit"
                     aria-label="Subscribe"
-                    className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-lg bg-black text-white transition hover:bg-gray-800"
+                    disabled={isSubscribing}
+                    className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-lg bg-black text-white transition hover:bg-gray-800 disabled:opacity-50"
                   >
                     <ArrowRight size={16} />
                   </button>
                 </div>
+                {subscribeError && <p className="text-xs font-medium text-red-600">{subscribeError}</p>}
                 <p className="text-[11px] text-gray-400">
                   We respect your privacy. No spam ever.
                 </p>

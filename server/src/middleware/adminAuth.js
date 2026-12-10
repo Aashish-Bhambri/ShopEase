@@ -1,6 +1,5 @@
 import jwt from "jsonwebtoken";
-
-const getAccessSecret = () => process.env.ACCESS_TOKEN_SECRET || process.env.JWT_SECRET || "access-token-secret-10101";
+import { getAccessSecret } from "../config/secrets.js";
 
 export const adminAuth = (req, res, next) => {
     try {

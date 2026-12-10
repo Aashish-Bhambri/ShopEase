@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import api from '../services/api';
 import { useSelector, useDispatch } from 'react-redux';
 import {
   selectCartItems,
@@ -20,8 +21,10 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
+const apiError = (error, fallback) =>
+  error?.response?.data?.message || (error?.request && !error?.response ? 'Cannot reach the store right now. Please try again.' : fallback);
+
 const Checkout = () => {
-  const navigate = useNavigate();
   const dispatch = useDispatch();
   const cartItems = useSelector(selectCartItems);
   const cartSubtotal = useSelector(selectCartSubtotal);
@@ -29,19 +32,19 @@ const Checkout = () => {
   // Flow State
   const [currentStep, setCurrentStep] = useState(1);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [isOrderPlaced, setIsOrderPlaced] = useState(false);
-  const [orderId, setOrderId] = useState('');
+  const [placedOrder, setPlacedOrder] = useState(null);
+  const [orderError, setOrderError] = useState('');
 
   // Shipping Form State
   const [shippingData, setShippingData] = useState({
-    firstName: 'Alex',
-    lastName: 'Morgan',
-    email: 'alex.morgan@example.com',
-    phone: '+1 (555) 019-2834',
-    address: '742 Evergreen Terrace',
-    city: 'Springfield',
-    state: 'OR',
-    zip: '97477',
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    address: '',
+    city: '',
+    state: '',
+    zip: '',
     country: 'United States',
     shippingSpeed: 'standard', // standard | express
   });
@@ -57,11 +60,15 @@ const Checkout = () => {
 
   // Coupon State
   const [couponCode, setCouponCode] = useState('');
-  const [discountPercent, setDiscountPercent] = useState(0);
+  const [appliedCoupon, setAppliedCoupon] = useState(null); // { code, label }
   const [couponError, setCouponError] = useState('');
-  const [couponSuccess, setCouponSuccess] = useState('');
+  const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
 
-  const currency = cartItems[0]?.currency || 'USD';
+  // Server-calculated prices (the server is the source of truth for totals)
+  const [quote, setQuote] = useState(null);
+  const [quoteError, setQuoteError] = useState('');
+
+  const currency = quote?.currency || cartItems[0]?.currency || 'USD';
   const formatPrice = (amount) =>
     new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -69,41 +76,106 @@ const Checkout = () => {
       maximumFractionDigits: 2,
     }).format(amount);
 
-  const shippingCost = shippingData.shippingSpeed === 'express' ? 15 : 0;
-  const discountAmount = (cartSubtotal * discountPercent) / 100;
-  const estimatedTax = (cartSubtotal - discountAmount) * 0.08;
-  const grandTotal = Math.max(0, cartSubtotal - discountAmount + shippingCost + estimatedTax);
+  const quoteItems = useMemo(
+    () => cartItems.map((item) => ({ productId: item._id || item.id, quantity: item.quantity })),
+    [cartItems],
+  );
 
-  const handleApplyCoupon = (e) => {
+  const requestQuote = (code) =>
+    api.post('orders/quote', {
+      items: quoteItems,
+      couponCode: code || undefined,
+      shippingMethod: shippingData.shippingSpeed,
+      email: shippingData.email || undefined,
+    });
+
+  // Refresh totals whenever the cart, delivery method or coupon changes
+  useEffect(() => {
+    if (quoteItems.length === 0 || placedOrder) return undefined;
+    let cancelled = false;
+    requestQuote(appliedCoupon?.code)
+      .then((res) => {
+        if (cancelled) return;
+        setQuote(res.data);
+        setQuoteError('');
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        // A coupon that stopped applying (e.g. cart changed) is dropped, not fatal
+        if (appliedCoupon && error?.response?.status === 400) {
+          setAppliedCoupon(null);
+          setCouponError(apiError(error, 'This coupon no longer applies.'));
+          return;
+        }
+        setQuoteError(apiError(error, 'Could not calculate your total.'));
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quoteItems, shippingData.shippingSpeed, appliedCoupon?.code, placedOrder]);
+
+  const totals = quote?.totals;
+  const discountAmount = totals?.discount || 0;
+  const shippingCost = totals ? totals.shipping : shippingData.shippingSpeed === 'express' ? 15 : 0;
+  const estimatedTax = totals?.tax ?? 0;
+  const grandTotal = totals?.total ?? cartSubtotal;
+  const taxRate = quote?.taxRate ?? 8;
+  const rates = quote?.shippingRates;
+
+  const handleApplyCoupon = async (e) => {
     e.preventDefault();
     setCouponError('');
-    setCouponSuccess('');
     const code = couponCode.trim().toUpperCase();
+    if (!code) return;
 
-    if (code === 'SHOPEASE10' || code === 'SAVE10') {
-      setDiscountPercent(10);
-      setCouponSuccess('10% discount applied successfully!');
-    } else if (code === 'FREESHIP') {
-      setCouponSuccess('Free express shipping applied!');
-      setShippingData((prev) => ({ ...prev, shippingSpeed: 'standard' }));
-    } else {
-      setCouponError('Invalid coupon code. Try "SHOPEASE10" for 10% off.');
+    setIsApplyingCoupon(true);
+    try {
+      const res = await requestQuote(code);
+      setQuote(res.data);
+      setAppliedCoupon(res.data.coupon);
+      setCouponCode('');
+    } catch (error) {
+      setCouponError(apiError(error, 'That code could not be applied.'));
+    } finally {
+      setIsApplyingCoupon(false);
     }
   };
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     setIsProcessing(true);
-    setTimeout(() => {
-      const generatedId = `SE-${Math.floor(100000 + Math.random() * 900000)}`;
-      setOrderId(generatedId);
-      setIsProcessing(false);
-      setIsOrderPlaced(true);
+    setOrderError('');
+    try {
+      const res = await api.post('orders', {
+        customer: {
+          firstName: shippingData.firstName,
+          lastName: shippingData.lastName,
+          email: shippingData.email,
+          phone: shippingData.phone,
+        },
+        shippingAddress: {
+          address: shippingData.address,
+          city: shippingData.city,
+          state: shippingData.state,
+          zip: shippingData.zip,
+          country: shippingData.country,
+        },
+        items: quoteItems,
+        shippingMethod: shippingData.shippingSpeed,
+        paymentMethod,
+        couponCode: appliedCoupon?.code,
+      });
+      setPlacedOrder(res.data.order);
       dispatch(clearCart());
-    }, 1200);
+    } catch (error) {
+      setOrderError(apiError(error, 'We could not place your order. Please try again.'));
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   // If order is placed, show confirmation screen
-  if (isOrderPlaced) {
+  if (placedOrder) {
     return (
       <main className="container py-16">
         <div className="mx-auto max-w-xl rounded-3xl border border-gray-200/80 bg-white p-8 sm:p-12 text-center shadow-lg">
@@ -126,7 +198,7 @@ const Checkout = () => {
           <div className="my-8 rounded-2xl bg-gray-50 p-6 text-left border border-gray-100">
             <div className="flex justify-between items-center text-sm pb-3 border-b border-gray-200">
               <span className="text-gray-500">Order Number</span>
-              <span className="font-mono font-bold text-gray-900">{orderId}</span>
+              <span className="font-mono font-bold text-gray-900">{placedOrder.orderNumber}</span>
             </div>
             <div className="flex justify-between items-center text-sm py-3 border-b border-gray-200">
               <span className="text-gray-500">Estimated Delivery</span>
@@ -140,7 +212,9 @@ const Checkout = () => {
             </div>
             <div className="flex justify-between items-center text-sm pt-3">
               <span className="text-gray-500">Total Paid</span>
-              <span className="font-bold text-gray-900 text-base">{formatPrice(grandTotal)}</span>
+              <span className="font-bold text-gray-900 text-base">
+                {new Intl.NumberFormat('en-US', { style: 'currency', currency: placedOrder.currency || 'USD' }).format(placedOrder.total)}
+              </span>
             </div>
           </div>
 
@@ -404,7 +478,9 @@ const Checkout = () => {
                             <p className="text-xs text-gray-500">4-6 Business Days</p>
                           </div>
                         </div>
-                        <span className="text-xs font-bold text-emerald-600">FREE</span>
+                        <span className="text-xs font-bold text-emerald-600">
+                          {!rates || rates.standardRate === 0 ? 'FREE' : formatPrice(rates.standardRate)}
+                        </span>
                       </label>
 
                       <label
@@ -430,7 +506,7 @@ const Checkout = () => {
                             <p className="text-xs text-gray-500">1-2 Business Days</p>
                           </div>
                         </div>
-                        <span className="text-xs font-bold text-gray-900">$15.00</span>
+                        <span className="text-xs font-bold text-gray-900">{formatPrice(rates?.expressRate ?? 15)}</span>
                       </label>
                     </div>
                   </div>
@@ -654,6 +730,17 @@ const Checkout = () => {
                   </div>
                 </div>
 
+                {(orderError || quoteError) && (
+                  <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {orderError || quoteError}
+                    {orderError && (
+                      <Link to="/cart" className="ml-2 font-semibold underline">
+                        Review cart
+                      </Link>
+                    )}
+                  </div>
+                )}
+
                 <div className="pt-6 flex justify-between items-center border-t border-gray-200">
                   <button
                     type="button"
@@ -667,7 +754,7 @@ const Checkout = () => {
                   <button
                     type="button"
                     onClick={handlePlaceOrder}
-                    disabled={isProcessing}
+                    disabled={isProcessing || !quote || Boolean(quoteError)}
                     className="inline-flex items-center gap-2 rounded-xl bg-black px-8 py-3.5 text-sm font-bold text-white transition hover:bg-gray-800 disabled:opacity-50"
                   >
                     {isProcessing ? (
@@ -720,23 +807,41 @@ const Checkout = () => {
               <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                 Promo or Gift Code
               </label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  placeholder="e.g. SHOPEASE10"
-                  value={couponCode}
-                  onChange={(e) => setCouponCode(e.target.value)}
-                  className="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-xs uppercase focus:border-black focus:outline-hidden"
-                />
-                <button
-                  type="submit"
-                  className="rounded-xl bg-gray-100 px-4 py-2 text-xs font-bold text-gray-800 hover:bg-gray-200 transition"
-                >
-                  Apply
-                </button>
-              </div>
-              {couponSuccess && (
-                <p className="mt-1.5 text-xs text-emerald-600 font-semibold">{couponSuccess}</p>
+              {appliedCoupon ? (
+                <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2">
+                  <span className="flex items-center gap-2 text-xs font-semibold text-emerald-800">
+                    <Tag size={14} />
+                    {appliedCoupon.code} · {appliedCoupon.label}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAppliedCoupon(null);
+                      setCouponError('');
+                    }}
+                    className="text-xs font-bold text-emerald-800 underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Enter code"
+                    value={couponCode}
+                    onChange={(e) => setCouponCode(e.target.value)}
+                    aria-label="Promo code"
+                    className="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-xs uppercase focus:border-black focus:outline-hidden"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isApplyingCoupon || !couponCode.trim()}
+                    className="rounded-xl bg-gray-100 px-4 py-2 text-xs font-bold text-gray-800 hover:bg-gray-200 transition disabled:opacity-50"
+                  >
+                    {isApplyingCoupon ? 'Checking…' : 'Apply'}
+                  </button>
+                </div>
               )}
               {couponError && (
                 <p className="mt-1.5 text-xs text-red-600 font-medium">{couponError}</p>
@@ -747,11 +852,11 @@ const Checkout = () => {
             <div className="mt-4 pt-4 border-t border-gray-100 space-y-2 text-sm">
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
-                <span>{formatPrice(cartSubtotal)}</span>
+                <span>{formatPrice(totals?.subtotal ?? cartSubtotal)}</span>
               </div>
-              {discountPercent > 0 && (
+              {discountAmount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-semibold">
-                  <span>Discount ({discountPercent}%)</span>
+                  <span>Discount{appliedCoupon ? ` (${appliedCoupon.code})` : ''}</span>
                   <span>-{formatPrice(discountAmount)}</span>
                 </div>
               )}
@@ -760,7 +865,7 @@ const Checkout = () => {
                 <span>{shippingCost === 0 ? 'FREE' : formatPrice(shippingCost)}</span>
               </div>
               <div className="flex justify-between text-gray-600">
-                <span>Estimated Tax (8%)</span>
+                <span>Estimated Tax ({taxRate}%)</span>
                 <span>{formatPrice(estimatedTax)}</span>
               </div>
 

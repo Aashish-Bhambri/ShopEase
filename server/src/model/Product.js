@@ -132,7 +132,8 @@ const productSchema = new mongoose.Schema(
     }
 );
 
-productSchema.pre("save", function (next) {
+// Mongoose 9 no longer passes `next` to pre middleware; a sync hook just returns.
+productSchema.pre("save", function () {
     if (!this.originalPrice) {
         this.originalPrice = this.price;
     }
@@ -148,7 +149,6 @@ productSchema.pre("save", function (next) {
     }
 
     this.inStock = this.stock > 0;
-    next();
 })
 
 productSchema.index({name:"text",brand:"text",tags:"text"});

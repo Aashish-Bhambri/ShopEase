@@ -4,11 +4,10 @@ import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import heroFashion from '../assets/hero_fashion.jpg';
 import heroElectronics from '../assets/hero_electronics.jpg';
 import heroFootwear from '../assets/hero_footwear.jpg';
+import api from '../services/api';
 
-const HeroSection = () => {
-  const navigate = useNavigate();
-
-  const slides = [
+// Built-in slides, used until an admin adds banners under Admin -> Marketing
+const DEFAULT_SLIDES = [
     {
       image: heroFootwear,
       tag: 'NEW ARRIVALS',
@@ -35,6 +34,36 @@ const HeroSection = () => {
     },
   ];
 
+const HeroSection = () => {
+  const navigate = useNavigate();
+  const [slides, setSlides] = useState(DEFAULT_SLIDES);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get('banners')
+      .then((res) => {
+        const banners = res.data?.data || [];
+        if (cancelled || banners.length === 0) return;
+        setSlides(
+          banners.map((b) => ({
+            image: b.image,
+            tag: b.tag,
+            title: b.title,
+            desc: b.subtitle,
+            btnText: b.ctaText || 'Shop now',
+            link: b.ctaLink || '/shop',
+          })),
+        );
+      })
+      .catch(() => {
+        // Keep the built-in slides if banners can't be loaded
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -46,7 +75,7 @@ const HeroSection = () => {
     return () => clearInterval(timer);
   }, [isPaused, slides.length]);
 
-  const currentSlide = slides[currentIndex];
+  const currentSlide = slides[currentIndex % slides.length];
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -57,6 +86,14 @@ const HeroSection = () => {
   };
 
   const handleCta = () => {
+    if (currentSlide.link) {
+      if (/^https?:\/\//i.test(currentSlide.link)) {
+        window.location.href = currentSlide.link;
+      } else {
+        navigate(currentSlide.link);
+      }
+      return;
+    }
     navigate(`/shop?category=${encodeURIComponent(currentSlide.category)}`);
   };
 
@@ -129,7 +166,7 @@ const HeroSection = () => {
             onClick={() => setCurrentIndex(idx)}
             aria-label={`Go to slide ${idx + 1}`}
             className={`h-2.5 rounded-full transition-all duration-300 ${
-              currentIndex === idx ? 'w-8 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'
+              currentIndex % slides.length === idx ? 'w-8 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'
             }`}
           />
         ))}

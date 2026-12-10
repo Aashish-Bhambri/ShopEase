@@ -1,40 +1,55 @@
 import jwt from 'jsonwebtoken';
+import Admin from '../model/Admin.js';
+import { getAccessSecret, getRefreshSecret } from '../config/secrets.js';
+import { hashPassword, safeEqual, verifyPassword } from '../service/passwordService.js';
+import { HttpError, asyncHandler } from '../utils/http.js';
 
-const getAccessSecret = () => process.env.ACCESS_TOKEN_SECRET || process.env.JWT_SECRET || 'access-token-secret-10101';
-const getRefreshSecret = () => process.env.REFRESH_TOKEN_SECRET || 'refresh-token-secret-10101';
+const MIN_PASSWORD_LENGTH = 8;
+
+const configuredEmail = () => process.env.ADMIN_EMAIL?.trim().toLowerCase();
+
+/**
+ * Checks credentials. A stored (hashed) password takes precedence; otherwise the
+ * ADMIN_EMAIL / ADMIN_PASSWORD environment values are used.
+ */
+const checkCredentials = async (email, password) => {
+    const normalizedEmail = String(email || '').trim().toLowerCase();
+    if (!normalizedEmail || !password) return null;
+
+    const admin = await Admin.findOne({ email: normalizedEmail });
+    if (admin?.password) {
+        return (await verifyPassword(password, admin.password)) ? admin : null;
+    }
+
+    const envEmail = configuredEmail();
+    const envPassword = process.env.ADMIN_PASSWORD;
+    if (!envEmail || !envPassword) return null;
+    if (normalizedEmail === envEmail && safeEqual(password, envPassword)) {
+        return admin || { email: normalizedEmail, tokenVersion: 0 };
+    }
+    return null;
+};
+
+const issueTokens = (admin) => {
+    const payload = { email: admin.email, role: 'admin', tv: admin.tokenVersion || 0 };
+    return {
+        accessToken: jwt.sign(payload, getAccessSecret(), { expiresIn: '15m' }),
+        refreshToken: jwt.sign(payload, getRefreshSecret(), { expiresIn: '7d' })
+    };
+};
 
 export const login = async (req, res) => {
-    const { uniqueId, email, password } = req.body || {};
+    const { email, password } = req.body || {};
+    const admin = await checkCredentials(email, password?.trim());
 
-    const configuredEmail = process.env.ADMIN_EMAIL || "shopease@gmail.com";
-    const configuredPassword = process.env.ADMIN_PASSWORD || "password123";
-
-    const normalizedEmail = email?.trim().toLowerCase();
-    const normalizedPassword = password?.trim();
-
-    // Check configured credentials, with backward compatibility for earlier mock credentials
-    const isValidEmail = normalizedEmail === configuredEmail.toLowerCase() || normalizedEmail === "shopeease@gmail.com";
-    const isValidPassword = normalizedPassword === configuredPassword || normalizedPassword === "password1234";
-
-    if (!isValidEmail || !isValidPassword) {
+    if (!admin) {
         return res.status(401).json({
             success: false,
             message: "Invalid email or password"
         });
     }
 
-    const payload = {
-        uniqueId: uniqueId || 'admin',
-        email: normalizedEmail,
-        role: 'admin'
-    };
-
-    // Access token (short-lived: 15m)
-    const accessToken = jwt.sign(payload, getAccessSecret(), { expiresIn: '15m' });
-
-    // Refresh token (long-lived: 7d)
-    const refreshToken = jwt.sign(payload, getRefreshSecret(), { expiresIn: '7d' });
-
+    const { accessToken, refreshToken } = issueTokens(admin);
     return res.status(200).json({
         success: true,
         data: accessToken, // backward compatibility
@@ -56,13 +71,14 @@ export const refreshAccessToken = async (req, res) => {
         }
 
         const decoded = jwt.verify(refreshToken, getRefreshSecret());
+        const admin = await Admin.findOne({ email: decoded.email }).lean();
 
-        const payload = {
-            uniqueId: decoded.uniqueId || 'admin',
-            email: decoded.email,
-            role: decoded.role || 'admin'
-        };
+        // A bumped tokenVersion means "sign out all sessions" was used
+        if ((admin?.tokenVersion || 0) !== (decoded.tv || 0)) {
+            throw new Error('Session revoked');
+        }
 
+        const payload = { email: decoded.email, role: 'admin', tv: decoded.tv || 0 };
         const newAccessToken = jwt.sign(payload, getAccessSecret(), { expiresIn: '15m' });
 
         return res.status(200).json({
@@ -82,6 +98,32 @@ export const refreshAccessToken = async (req, res) => {
 export const getAdminProfile = async (req, res) => {
     return res.status(200).json({
         success: true,
-        admin: req.admin
+        admin: { email: req.admin.email, role: req.admin.role }
     });
 };
+
+// PUT /api/admin/account/password  { currentPassword, newPassword }
+// Changing the password also signs out every other session.
+export const changePassword = asyncHandler(async (req, res) => {
+    const { currentPassword, newPassword } = req.body || {};
+    if (!newPassword || String(newPassword).length < MIN_PASSWORD_LENGTH) {
+        throw new HttpError(400, `New password must be at least ${MIN_PASSWORD_LENGTH} characters`);
+    }
+
+    const admin = await checkCredentials(req.admin.email, currentPassword);
+    if (!admin) throw new HttpError(400, "Current password is incorrect");
+
+    const updated = await Admin.findOneAndUpdate(
+        { email: req.admin.email },
+        { $set: { password: await hashPassword(newPassword) }, $inc: { tokenVersion: 1 } },
+        { returnDocument: "after", upsert: true }
+    );
+
+    res.json({ success: true, message: "Password updated. Other sessions have been signed out.", ...issueTokens(updated) });
+});
+
+// POST /api/admin/account/logout-all
+export const signOutAllSessions = asyncHandler(async (req, res) => {
+    await Admin.findOneAndUpdate({ email: req.admin.email }, { $inc: { tokenVersion: 1 } }, { upsert: true });
+    res.json({ success: true, message: "All sessions have been signed out" });
+});
