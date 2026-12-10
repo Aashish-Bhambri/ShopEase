@@ -15,17 +15,38 @@ import { assertSecretsConfigured } from "./src/config/secrets.js";
 const serverDirectory = dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: resolve(serverDirectory, ".env") });
 
-// Refuse to start without JWT secrets rather than signing tokens with a guessable default
-assertSecretsConfigured();
+// JWT secrets have no fallback: a guessable default would let anyone mint admin tokens.
+// Throwing at import time would crash the whole Vercel function (every request, CORS
+// preflights included, becomes an opaque FUNCTION_INVOCATION_FAILED), so record the
+// problem here and answer API requests with a clear error instead.
+let configError = null;
+try {
+  assertSecretsConfigured();
+} catch (error) {
+  configError = error;
+  console.error("Server misconfigured:", error.message);
+}
 
 const app = express();
 
+// Extra allowed origins can be added without a code change: CORS_ORIGINS=https://a.app,https://b.app
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://shop-ease-ten-lovat.vercel.app",
+  ...(process.env.CORS_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean),
+];
+
 app.use(cors({
-  origin: ['http://localhost:5173', 'https://shop-ease-ten-lovat.vercel.app'],
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    credentials: true,
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  credentials: true,
 }));
 app.use(express.json());
+
+app.use("/api", (req, res, next) => {
+  if (!configError) return next();
+  res.status(500).json({ success: false, message: `Server misconfigured: ${configError.message}` });
+});
 
 let connectionPromise;
 
@@ -98,6 +119,11 @@ app.get("/", (req, res) => {
 export default app;
 
 if (!process.env.VERCEL) {
+  // Locally, fail fast so a missing secret is noticed immediately
+  if (configError) {
+    console.error("Server startup failed:", configError.message);
+    process.exit(1);
+  }
   const port = process.env.PORT
   Promise.all([connectToDatabase(), connectRedis()])
     .then(() => {
